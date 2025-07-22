@@ -28,5 +28,33 @@ public class IngredientePlato {
     public double getCantidad() {
         return cantidad;
     }
+
+    public int getId() {
+        return id;
+    }
+
+    public Plato getPlato() {
+        return plato;
+    }
+    
+    //setters
+
+    public void setId(int id) {
+        this.id = id;
+    }
+
+    public void setProducto(Producto producto) {
+        this.producto = producto;
+    }
+
+    public void setPlato(Plato plato) {
+        this.plato = plato;
+    }
+
+    public void setCantidad(double cantidad) {
+        this.cantidad = cantidad;
+    }
+    
+    
     
 }

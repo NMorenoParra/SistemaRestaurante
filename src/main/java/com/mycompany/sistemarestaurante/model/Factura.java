@@ -41,7 +41,7 @@ public class Factura {
         String factura = "----- FACTURA -----\n";
         factura += "Factura ID: " + id + "\n";
         factura += "Fecha y hora: " + fechaHora + "\n";
-        factura += "Mesa: " + pedido.getMesa().getNumero() + "\n";
+        factura += "Mesa: " + pedido.getMesa().getId() + "\n";
         factura += "Atendido por: " + pedido.getUsuario().getNombreCompleto() + "\n";
         factura += "Estado del pedido: " + pedido.getEstado() + "\n";
         factura += "Total a pagar: $" + String.format("%.2f", total) + "\n";

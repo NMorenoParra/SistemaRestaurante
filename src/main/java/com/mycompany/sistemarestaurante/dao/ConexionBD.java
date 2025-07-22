@@ -1,4 +1,4 @@
-package com.mycompany.sistemarestaurante.crud;
+package com.mycompany.sistemarestaurante.dao;
 
 import java.sql.*;
 

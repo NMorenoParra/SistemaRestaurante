@@ -82,7 +82,7 @@ public class Pedido {
         String result = "ID Pedido: " + id + "\n" +
                         "Fecha y Hora: " + fechaHora + "\n" +
                         "Usuario: " + usuario.getNombreCompleto() + "\n" +
-                        "Mesa: " + mesa.getNumero() + "\n" +
+                        "Mesa: " + mesa.getId() + "\n" +
                         "Estado: " + estado + "\n" +
                         "Detalles:\n";
 

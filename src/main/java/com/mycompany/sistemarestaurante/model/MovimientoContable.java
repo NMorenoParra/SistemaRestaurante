@@ -21,6 +21,16 @@ public class MovimientoContable {
         this.fechaHora = LocalDateTime.now();
     }
 
+    public MovimientoContable(int id, String tipo, String descripcion, double monto, LocalDateTime fechaHora) {
+        this.id = id;
+        this.tipo = tipo;
+        this.descripcion = descripcion;
+        this.monto = monto;
+        this.fechaHora = fechaHora;
+    }
+    
+    
+
     public String getTipo() {
         return tipo;
     }
@@ -28,6 +38,20 @@ public class MovimientoContable {
     public double getMonto() {
         return monto;
     }
+
+    public int getId() {
+        return id;
+    }
+
+    public String getDescripcion() {
+        return descripcion;
+    }
+
+    public LocalDateTime getFechaHora() {
+        return fechaHora;
+    }
+    
+    
     
     @Override
     public String toString(){

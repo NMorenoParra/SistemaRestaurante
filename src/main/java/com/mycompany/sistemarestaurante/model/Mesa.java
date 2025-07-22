@@ -3,7 +3,6 @@ package com.mycompany.sistemarestaurante.model;
 public class Mesa {
     // Atributos
     private int id;
-    private int numero;
     private int capacidad;
     private String estado;
     
@@ -11,18 +10,23 @@ public class Mesa {
     public Mesa() {}
     
     // Método constructor
-    public Mesa(int id, int numero, int capacidad) {
+    public Mesa(int capacidad) {
+        this.capacidad = capacidad;
+        this.estado = "Disponible";
+    }
+    
+    public Mesa(int id,int capacidad) {
         this.id = id;
-        this.numero = numero;
         this.capacidad = capacidad;
         this.estado = "Disponible";
     }
     
     //Getters
 
-    public int getNumero() {
-        return numero;
+    public int getId() {
+        return id;
     }
+    
 
     public int getCapacidad() {
         return capacidad;
@@ -51,7 +55,7 @@ public class Mesa {
     @Override
     public  String toString() {
         String info = "Id: " + id + "\n"
-                + "No. Mesa: " + numero + "\n"
+                + "No. Mesa: " + id + "\n"
                 + "Capacidad: " + capacidad + "\n"
                 + "Estado: " + estado + "\n";
         

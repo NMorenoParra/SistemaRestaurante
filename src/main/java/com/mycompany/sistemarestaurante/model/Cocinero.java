@@ -1,6 +1,8 @@
 
 package com.mycompany.sistemarestaurante.model;
 
+import java.time.LocalDate;
+
 public class Cocinero extends Usuario{
     private String especialidad;
     
@@ -17,6 +19,18 @@ public class Cocinero extends Usuario{
         super(documento, nombreCompleto, rol, correo, clave, celular);
         this.especialidad = especialidad;
     }
+    
+    public Cocinero(String especialidad,int id, int documento, String nombreCompleto, String rol, String correo, String clave, String celular) {
+        super(id,documento, nombreCompleto, rol, correo, clave, celular);
+        this.especialidad = especialidad;
+    }
+
+    public Cocinero(String especialidad, int id, int documento, String nombreCompleto, String rol, String correo, String clave, String celular, LocalDate fechaRegistro) {
+        super(id, documento, nombreCompleto, rol, correo, clave, celular, fechaRegistro);
+        this.especialidad = especialidad;
+    }
+    
+    
     
     
     // Getter y Setter

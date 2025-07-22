@@ -28,6 +28,37 @@ public class Usuario {
         this.fechaRegistro = LocalDate.now();
     }
     
+    public Usuario(int id, int documento, String nombreCompleto, String rol, String correo, String clave, String celular, LocalDate fechaRegistro) {
+        this.id = id;
+        this.documento = documento;
+        this.nombreCompleto = nombreCompleto;
+        this.rol = rol;
+        this.correo = correo;
+        this.clave = clave;
+        this.celular = celular;
+        this.fechaRegistro = fechaRegistro;
+    }
+    
+    public Usuario(int id, int documento, String nombreCompleto, String rol, String correo, String celular) {
+        this.id = id;
+        this.documento = documento;
+        this.nombreCompleto = nombreCompleto;
+        this.rol = rol;
+        this.correo = correo;
+        this.celular = celular;
+    }
+    
+    public Usuario(int id, int documento, String nombreCompleto, String rol, String correo, String clave, String celular) {
+        this.id = id;
+        this.documento = documento;
+        this.nombreCompleto = nombreCompleto;
+        this.rol = rol;
+        this.correo = correo;
+        this.clave = clave;
+        this.celular = celular;
+        this.fechaRegistro = LocalDate.now();
+    }
+    
     //Getters y Setters
 
     public int getId() {

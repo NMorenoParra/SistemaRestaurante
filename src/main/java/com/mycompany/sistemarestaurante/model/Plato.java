@@ -26,8 +26,35 @@ public class Plato {
         this.categoria = categoria;
         this.ingredientes = new ArrayList<>();
     }
+
+    public Plato(int id, String nombre, String descripcion, double precio, String categoria) {
+        this.id = id;
+        this.nombre = nombre;
+        this.descripcion = descripcion;
+        this.precio = precio;
+        this.categoria = categoria;
+    }
+    
+    
  
     //Getters
+
+    public int getId() {
+        return id;
+    }
+
+    public String getDescripcion() {
+        return descripcion;
+    }
+
+    public String getCategoria() {
+        return categoria;
+    }
+
+    public ArrayList<IngredientePlato> getIngredientes() {
+        return ingredientes;
+    }
+    
     
     public String getNombre() {
         return nombre;

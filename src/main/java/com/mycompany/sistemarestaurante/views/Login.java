@@ -4,10 +4,9 @@
  */
 package com.mycompany.sistemarestaurante.views;
 
-import com.mycompany.sistemarestaurante.crud.*;
-import com.mycompany.sistemarestaurante.*;
-import javax.swing.Icon;
-import javax.swing.ImageIcon;
+import com.mycompany.sistemarestaurante.dao.DAOUsuario;
+import com.mycompany.sistemarestaurante.model.*;
+
 
 
 /**
@@ -60,9 +59,9 @@ public class Login extends javax.swing.JFrame {
         txtDocumento.setHorizontalAlignment(javax.swing.JTextField.LEFT);
         txtDocumento.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(153, 153, 153)));
 
-        btnLogin.setBackground(new java.awt.Color(255, 198, 0));
+        btnLogin.setBackground(new java.awt.Color(139, 17, 17));
         btnLogin.setFont(new java.awt.Font("SansSerif", 1, 18)); // NOI18N
-        btnLogin.setForeground(new java.awt.Color(0, 0, 0));
+        btnLogin.setForeground(new java.awt.Color(255, 255, 255));
         btnLogin.setText("Ingresar");
         btnLogin.setBorder(null);
         btnLogin.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
@@ -164,12 +163,12 @@ public class Login extends javax.swing.JFrame {
         int documento = Integer.parseInt(txtDocumento.getText());
         String clave = txtClave.getText();
         
-        CrudUsuario ingreso = new CrudUsuario();
+        DAOUsuario ingreso = new DAOUsuario();
         
-        boolean isCorrect = ingreso.ingresar(documento, clave);
+        Usuario user = ingreso.ingresar(documento,clave);
         
-        if(isCorrect){
-            Dashboard dash = new Dashboard();
+        if(user != null){
+            DB dash = new DB(user);
             this.setVisible(false);
             dash.setVisible(true);
             dash.setLocationRelativeTo(null);
