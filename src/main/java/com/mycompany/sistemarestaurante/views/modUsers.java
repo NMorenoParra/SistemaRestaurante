@@ -4,10 +4,9 @@
  */
 package com.mycompany.sistemarestaurante.views;
 
-/**
- *
- * @author W541
- */
+import com.mycompany.sistemarestaurante.model.*;
+import com.mycompany.sistemarestaurante.dao.*;
+
 public class modUsers extends javax.swing.JPanel {
 
     private final PanelChanger panelChanger;
@@ -19,6 +18,27 @@ public class modUsers extends javax.swing.JPanel {
         this.panelUsuarios = panelUsuarios;
         this.id = id;
         initComponents();
+        
+        
+        txtEspecialidad.setEnabled(false);
+        txtId.setEnabled(false);
+        
+        comboRol.addItemListener(new java.awt.event.ItemListener() {
+            @Override
+            public void itemStateChanged(java.awt.event.ItemEvent e) {
+                if (e.getStateChange() == java.awt.event.ItemEvent.SELECTED) {
+                    String rolSeleccionado = (String) comboRol.getSelectedItem();
+                    if ("Cocinero".equalsIgnoreCase(rolSeleccionado)) {
+                        txtEspecialidad.setEnabled(true);  // Activar solo si es cocinero
+                    } else {
+                        txtEspecialidad.setEnabled(false); // Desactivar en otros casos
+                        txtEspecialidad.setText("");       // (Opcional) Limpiar contenido
+                    }
+                }
+            }
+        });
+        
+        llenarCampos();
     }
     
 
@@ -31,22 +51,288 @@ public class modUsers extends javax.swing.JPanel {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+        jLabel2 = new javax.swing.JLabel();
+        btnVolver = new javax.swing.JButton();
+        jLabel3 = new javax.swing.JLabel();
+        jLabel8 = new javax.swing.JLabel();
+        txtCelular = new javax.swing.JTextField();
+        txtEspecialidad = new javax.swing.JTextField();
+        jLabel1 = new javax.swing.JLabel();
+        txtDocumento = new javax.swing.JTextField();
+        jLabel5 = new javax.swing.JLabel();
+        txtNombre = new javax.swing.JTextField();
+        jLabel6 = new javax.swing.JLabel();
+        txtCorreo = new javax.swing.JTextField();
+        jLabel7 = new javax.swing.JLabel();
+        comboRol = new javax.swing.JComboBox<>();
+        jLabel9 = new javax.swing.JLabel();
+        btnModificar = new javax.swing.JButton();
+        jLabel10 = new javax.swing.JLabel();
+        txtId = new javax.swing.JTextField();
+
+        jLabel2.setFont(new java.awt.Font("SansSerif", 1, 24)); // NOI18N
+        jLabel2.setForeground(new java.awt.Color(0, 0, 0));
+        jLabel2.setText("Registrar Usuario");
+
+        setBackground(new java.awt.Color(255, 255, 215));
+
+        btnVolver.setBackground(new java.awt.Color(139, 17, 17));
+        btnVolver.setFont(new java.awt.Font("Dialog", 1, 12)); // NOI18N
+        btnVolver.setForeground(new java.awt.Color(255, 255, 255));
+        btnVolver.setText("Volver");
+        btnVolver.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnVolverActionPerformed(evt);
+            }
+        });
+
+        jLabel3.setFont(new java.awt.Font("SansSerif", 1, 24)); // NOI18N
+        jLabel3.setForeground(new java.awt.Color(0, 0, 0));
+        jLabel3.setText("Modificar Usuario");
+
+        jLabel8.setBackground(new java.awt.Color(255, 255, 215));
+        jLabel8.setFont(new java.awt.Font("Dialog", 1, 14)); // NOI18N
+        jLabel8.setForeground(new java.awt.Color(0, 0, 0));
+        jLabel8.setText("Rol:");
+
+        txtCelular.setBackground(new java.awt.Color(255, 255, 255));
+        txtCelular.setFont(new java.awt.Font("SansSerif", 0, 12)); // NOI18N
+        txtCelular.setForeground(new java.awt.Color(0, 0, 0));
+
+        txtEspecialidad.setBackground(new java.awt.Color(255, 255, 255));
+        txtEspecialidad.setFont(new java.awt.Font("SansSerif", 0, 12)); // NOI18N
+        txtEspecialidad.setForeground(new java.awt.Color(0, 0, 0));
+
+        jLabel1.setBackground(new java.awt.Color(255, 255, 215));
+        jLabel1.setFont(new java.awt.Font("Dialog", 1, 14)); // NOI18N
+        jLabel1.setForeground(new java.awt.Color(0, 0, 0));
+        jLabel1.setText("Nombre Completo:");
+
+        txtDocumento.setBackground(new java.awt.Color(255, 255, 255));
+        txtDocumento.setFont(new java.awt.Font("SansSerif", 0, 12)); // NOI18N
+        txtDocumento.setForeground(new java.awt.Color(0, 0, 0));
+
+        jLabel5.setBackground(new java.awt.Color(255, 255, 215));
+        jLabel5.setFont(new java.awt.Font("Dialog", 1, 14)); // NOI18N
+        jLabel5.setForeground(new java.awt.Color(0, 0, 0));
+        jLabel5.setText("Especialidad:");
+
+        txtNombre.setBackground(new java.awt.Color(255, 255, 255));
+        txtNombre.setFont(new java.awt.Font("SansSerif", 0, 12)); // NOI18N
+        txtNombre.setForeground(new java.awt.Color(0, 0, 0));
+
+        jLabel6.setBackground(new java.awt.Color(255, 255, 215));
+        jLabel6.setFont(new java.awt.Font("Dialog", 1, 14)); // NOI18N
+        jLabel6.setForeground(new java.awt.Color(0, 0, 0));
+        jLabel6.setText("Correo:");
+
+        txtCorreo.setBackground(new java.awt.Color(255, 255, 255));
+        txtCorreo.setFont(new java.awt.Font("SansSerif", 0, 12)); // NOI18N
+        txtCorreo.setForeground(new java.awt.Color(0, 0, 0));
+
+        jLabel7.setBackground(new java.awt.Color(255, 255, 215));
+        jLabel7.setFont(new java.awt.Font("Dialog", 1, 14)); // NOI18N
+        jLabel7.setForeground(new java.awt.Color(0, 0, 0));
+        jLabel7.setText("Documento:");
+
+        comboRol.setBackground(new java.awt.Color(255, 255, 255));
+        comboRol.setForeground(new java.awt.Color(0, 0, 0));
+        comboRol.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Administrador", "Cajero", "Mesero", "Cocinero" }));
+
+        jLabel9.setBackground(new java.awt.Color(255, 255, 215));
+        jLabel9.setFont(new java.awt.Font("Dialog", 1, 14)); // NOI18N
+        jLabel9.setForeground(new java.awt.Color(0, 0, 0));
+        jLabel9.setText("Celular");
+
+        btnModificar.setBackground(new java.awt.Color(139, 17, 17));
+        btnModificar.setFont(new java.awt.Font("Dialog", 1, 14)); // NOI18N
+        btnModificar.setForeground(new java.awt.Color(255, 255, 255));
+        btnModificar.setText("Modificar");
+        btnModificar.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnModificarActionPerformed(evt);
+            }
+        });
+
+        jLabel10.setBackground(new java.awt.Color(255, 255, 215));
+        jLabel10.setFont(new java.awt.Font("Dialog", 1, 14)); // NOI18N
+        jLabel10.setForeground(new java.awt.Color(0, 0, 0));
+        jLabel10.setText("Id:");
+
+        txtId.setEditable(false);
+        txtId.setBackground(new java.awt.Color(255, 255, 215));
+        txtId.setForeground(new java.awt.Color(0, 0, 0));
+        txtId.setBorder(null);
+
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
         this.setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 990, Short.MAX_VALUE)
+            .addGroup(layout.createSequentialGroup()
+                .addGap(21, 21, 21)
+                .addComponent(btnVolver)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                .addContainerGap(294, Short.MAX_VALUE)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                                .addComponent(txtDocumento)
+                                .addComponent(txtNombre)
+                                .addComponent(comboRol, javax.swing.GroupLayout.PREFERRED_SIZE, 170, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addComponent(jLabel7)
+                                .addComponent(jLabel8))
+                            .addComponent(jLabel1)
+                            .addComponent(jLabel10)
+                            .addComponent(txtId, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addGap(208, 208, 208)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                                .addComponent(jLabel5)
+                                .addComponent(jLabel9)
+                                .addComponent(txtCelular)
+                                .addComponent(txtEspecialidad, javax.swing.GroupLayout.PREFERRED_SIZE, 170, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addComponent(jLabel6)
+                            .addComponent(txtCorreo, javax.swing.GroupLayout.PREFERRED_SIZE, 170, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addGap(181, 181, 181))
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                            .addComponent(btnModificar, javax.swing.GroupLayout.PREFERRED_SIZE, 168, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jLabel3))
+                        .addGap(389, 389, 389))))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 547, Short.MAX_VALUE)
+            .addGroup(layout.createSequentialGroup()
+                .addGap(21, 21, 21)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                    .addGroup(layout.createSequentialGroup()
+                        .addComponent(btnVolver)
+                        .addGap(18, 18, 18)
+                        .addComponent(jLabel3)
+                        .addGap(103, 103, 103))
+                    .addGroup(layout.createSequentialGroup()
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(jLabel6)
+                            .addComponent(jLabel10))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(txtCorreo, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(txtId, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))))
+                .addGap(42, 42, 42)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(layout.createSequentialGroup()
+                        .addComponent(jLabel9)
+                        .addComponent(txtCelular, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(39, 39, 39)
+                        .addComponent(jLabel5)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(txtEspecialidad, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(layout.createSequentialGroup()
+                        .addComponent(jLabel7)
+                        .addGap(0, 0, 0)
+                        .addComponent(txtDocumento, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(36, 36, 36)
+                        .addComponent(jLabel1)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(txtNombre, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(38, 38, 38)
+                        .addComponent(jLabel8)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(comboRol, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 45, Short.MAX_VALUE)
+                .addComponent(btnModificar, javax.swing.GroupLayout.PREFERRED_SIZE, 49, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(107, 107, 107))
         );
     }// </editor-fold>//GEN-END:initComponents
 
+    private void btnVolverActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnVolverActionPerformed
+        panelChanger.showCard("usuarios");
+    }//GEN-LAST:event_btnVolverActionPerformed
+
+    private void btnModificarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnModificarActionPerformed
+        DAOUsuario dao = new DAOUsuario();
+        
+        int id = Integer.parseInt(txtId.getText());
+        int doc = Integer.parseInt(txtDocumento.getText());
+        String nombre = txtNombre.getText();
+        String rol = (String)comboRol.getSelectedItem();
+        String correo = txtCorreo.getText();
+        String celular = txtCelular.getText();
+        String especialidad = txtEspecialidad.getText();
+        
+        boolean answer;
+        Cocinero c;
+        Usuario u;
+        
+        if(rol.equals("Cocinero")){
+            c = new Cocinero(especialidad,id,doc,nombre,rol,correo,celular);
+            answer = dao.modificar(c);
+        }
+        else{
+            u = new Usuario(id,doc,nombre,rol,correo,celular);
+            answer = dao.modificar(u);
+        }
+        
+        if(answer){
+            javax.swing.JOptionPane.showMessageDialog(this, "¡Usuario modificado con éxito!", "Éxito", javax.swing.JOptionPane.INFORMATION_MESSAGE);
+            
+            if(rol.equals("Cocinero")){
+                c = new Cocinero(especialidad,id,doc,nombre,rol,correo,celular);
+                panelUsuarios.modificarFilaTabla(c);
+            }
+            else{
+                u = new Usuario(id,doc,nombre,rol,correo,celular);
+                panelUsuarios.modificarFilaTabla(u);
+            }
+            
+            panelChanger.showCard("usuarios");
+        }
+        else{
+            javax.swing.JOptionPane.showMessageDialog(this, "¡Error al modificar el usuario!", "Error", javax.swing.JOptionPane.ERROR_MESSAGE);
+            panelChanger.showCard("usuarios");
+        }
+        
+    }//GEN-LAST:event_btnModificarActionPerformed
+
     
     private void llenarCampos(){
-        //txtNombre.setText(u.getNombre)
+        DAOUsuario dao = new DAOUsuario();
+        Usuario u = dao.consultarPorId(id);
+        
+        txtId.setText(String.valueOf(u.getId()));
+        txtDocumento.setText(String.valueOf(u.getDocumento()));
+        txtNombre.setText(u.getNombreCompleto());
+        comboRol.setSelectedItem(u.getRol());
+        txtCorreo.setText(u.getCorreo());
+        txtCelular.setText(u.getCelular());
+        
+        if(u instanceof Cocinero){
+            txtEspecialidad.setText(((Cocinero) u).getEspecialidad());
+        }
+        else{
+            txtEspecialidad.setText("");
+        }
     }
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton btnModificar;
+    private javax.swing.JButton btnVolver;
+    private javax.swing.JComboBox<String> comboRol;
+    private javax.swing.JLabel jLabel1;
+    private javax.swing.JLabel jLabel10;
+    private javax.swing.JLabel jLabel2;
+    private javax.swing.JLabel jLabel3;
+    private javax.swing.JLabel jLabel5;
+    private javax.swing.JLabel jLabel6;
+    private javax.swing.JLabel jLabel7;
+    private javax.swing.JLabel jLabel8;
+    private javax.swing.JLabel jLabel9;
+    private javax.swing.JTextField txtCelular;
+    private javax.swing.JTextField txtCorreo;
+    private javax.swing.JTextField txtDocumento;
+    private javax.swing.JTextField txtEspecialidad;
+    private javax.swing.JTextField txtId;
+    private javax.swing.JTextField txtNombre;
     // End of variables declaration//GEN-END:variables
 }

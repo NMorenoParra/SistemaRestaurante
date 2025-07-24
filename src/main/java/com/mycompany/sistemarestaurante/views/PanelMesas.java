@@ -183,14 +183,38 @@ public class PanelMesas extends javax.swing.JPanel {
                     boolean answer = dao.modificarEstado(id);
                     
                     if(answer){
-                        javax.swing.JOptionPane.showMessageDialog(tablaMesas, "¡Estado de mesa modificado con éxito!", "Éxito", javax.swing.JOptionPane.INFORMATION_MESSAGE);
                         tablaMesas.getModel().setValueAt(estadoActual.equals("Disponible") ? "No Disponible" : "Disponible",currentRow, 2);
+                        javax.swing.JOptionPane.showMessageDialog(tablaMesas, "¡Estado de mesa modificado con éxito!", "Éxito", javax.swing.JOptionPane.INFORMATION_MESSAGE);  
                     }
                     else{
                         javax.swing.JOptionPane.showMessageDialog(tablaMesas, "¡Error al modificar estado de mesa!", "Éxito", javax.swing.JOptionPane.INFORMATION_MESSAGE);
+                    }  
+                }
+                else if(button.getText().equals("Editar")){
+                    if(panelChanger instanceof DB){
+                        ((DB) panelChanger).mostrarPanelEditarMesa(id);
                     }
+                }
+                else if(button.getText().equals("Eliminar")){
+                    int confirmacion = JOptionPane.showConfirmDialog(
+                        null,
+                        "¿Estás seguro de que deseas eliminar esta mesa?",
+                        "Confirmar eliminación",
+                        JOptionPane.YES_NO_OPTION
+                    );
                     
-                    
+                    if (confirmacion == JOptionPane.YES_OPTION){
+                        DAOMesa dao = new DAOMesa();
+                        boolean answer = dao.eliminar(id);
+                        
+                        if (answer) {
+                            DefaultTableModel modelo = (DefaultTableModel) tablaMesas.getModel();
+                            modelo.removeRow(currentRow);
+                            JOptionPane.showMessageDialog(null, "Mesa eliminada correctamente.");
+                        } else {
+                            JOptionPane.showMessageDialog(null, "No se pudo eliminar la mesa.");
+                        }
+                    }
                 }
                 // Detener la edición
                 fireEditingStopped();
@@ -224,6 +248,18 @@ public class PanelMesas extends javax.swing.JPanel {
             };
             
         model.addRow(row);
+    }
+    
+    public void modificarFilaTabla(Mesa m){
+        DefaultTableModel model = (DefaultTableModel) tablaMesas.getModel();
+        for(int i = 0; i < model.getRowCount(); i++){
+            int idTabla = Integer.parseInt(model.getValueAt(i, 0).toString());
+            
+            if(idTabla == m.getId()){
+                model.setValueAt(m.getCapacidad(), i, 1);
+                break;
+            }
+        }
     }
 
 }

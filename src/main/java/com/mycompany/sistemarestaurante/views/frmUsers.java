@@ -8,10 +8,7 @@ package com.mycompany.sistemarestaurante.views;
 import com.mycompany.sistemarestaurante.model.*;
 import com.mycompany.sistemarestaurante.dao.*;
 
-/**
- *
- * @author W541
- */
+
 public class frmUsers extends javax.swing.JPanel {
     private final PanelChanger panelChanger;
     private final PanelUsuarios panelUsuarios;
@@ -22,6 +19,7 @@ public class frmUsers extends javax.swing.JPanel {
         initComponents();
         
         txtEspecialidad.setEnabled(false);
+        
 
         comboRol.addItemListener(new java.awt.event.ItemListener() {
             @Override
@@ -269,12 +267,10 @@ public class frmUsers extends javax.swing.JPanel {
         
         if(rol.equals("Cocinero")){
             c = new Cocinero(especialidad,id,doc,nombre,rol,correo,clave,celular);
-            panelUsuarios.agregarUsuarioATabla(c);
             answer = dao.registrar(c);
         }
         else{
             u = new Usuario(id,doc,nombre,rol,correo,clave,celular);
-            panelUsuarios.agregarUsuarioATabla(u);
             answer = dao.registrar(u);
         }
         
@@ -287,6 +283,16 @@ public class frmUsers extends javax.swing.JPanel {
             txtClave.setText("");
             txtCelular.setText("");
             txtEspecialidad.setText("");
+            
+            if(rol.equals("Cocinero")){
+                c = new Cocinero(especialidad,id,doc,nombre,rol,correo,clave,celular);
+                panelUsuarios.agregarUsuarioATabla(c);
+            }
+            else{
+                u = new Usuario(id,doc,nombre,rol,correo,clave,celular);
+                panelUsuarios.agregarUsuarioATabla(u);
+            }
+            
             panelChanger.showCard("usuarios");
         }
         else{

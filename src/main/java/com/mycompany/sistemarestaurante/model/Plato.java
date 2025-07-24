@@ -34,6 +34,16 @@ public class Plato {
         this.precio = precio;
         this.categoria = categoria;
     }
+
+    public Plato(int id, String nombre, String descripcion, double precio, String categoria, ArrayList<IngredientePlato> ingredientes) {
+        this.id = id;
+        this.nombre = nombre;
+        this.descripcion = descripcion;
+        this.precio = precio;
+        this.categoria = categoria;
+        this.ingredientes = ingredientes;
+    }
+    
     
     
  
@@ -71,6 +81,27 @@ public class Plato {
             this.precio = precio;
         }
     }
+
+    public void setId(int id) {
+        this.id = id;
+    }
+
+    public void setNombre(String nombre) {
+        this.nombre = nombre;
+    }
+
+    public void setDescripcion(String descripcion) {
+        this.descripcion = descripcion;
+    }
+
+    public void setCategoria(String categoria) {
+        this.categoria = categoria;
+    }
+
+    public void setIngredientes(ArrayList<IngredientePlato> ingredientes) {
+        this.ingredientes = ingredientes;
+    }
+    
     
     //Método agregar ingredients
     public void agregarIngrediente(IngredientePlato ingrediente){
@@ -95,11 +126,7 @@ public class Plato {
     //Método mostrarDatos
     @Override
     public String toString() {
-        String datos = "Id: " + id + "\n"
-                + "Nombre: " + nombre + "\n"
-                + "Descripción: " + descripcion + "\n"
-                + "Precio: " + precio + "\n"
-                + "Categoria: " + categoria + "\n";
+        String datos = nombre;
         
         return datos;
     }    

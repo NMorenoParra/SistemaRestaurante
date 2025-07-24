@@ -19,6 +19,13 @@ public class IngredientePlato {
         this.plato = plato;
         this.cantidad = cantidad;
     }
+
+    public IngredientePlato(Producto producto, double cantidad) {
+        this.producto = producto;
+        this.cantidad = cantidad;
+    }
+    
+    
     
     //Getters
     public Producto getProducto() {

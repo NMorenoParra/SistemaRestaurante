@@ -20,6 +20,7 @@ public class DAOUsuario {
                 ResultSet answer = ps.executeQuery();
 
                 if(answer.next()){
+                    int idU = answer.getInt("IdUsuario");
                     int doc = answer.getInt("Documento");
                     String nombre = answer.getString("NombreCompleto");
                     String rol = answer.getString("Rol");
@@ -27,7 +28,7 @@ public class DAOUsuario {
                     String claveU = answer.getString("Clave");
                     String celular = answer.getString("Celular");
                     
-                    Usuario user = new Usuario(doc,nombre,rol,correo,claveU,celular);
+                    Usuario user = new Usuario(idU,doc,nombre,rol,correo,claveU,celular);
                     return user;
                 }
                 else{

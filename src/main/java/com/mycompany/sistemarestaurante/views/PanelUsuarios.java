@@ -171,6 +171,28 @@ public class PanelUsuarios extends javax.swing.JPanel {
                         ((DB) panelChanger).mostrarPanelEditarUsuario(userId);
                     }
                 }
+                else if(button.getText().equals("Eliminar")){
+                    int confirmacion = JOptionPane.showConfirmDialog(
+                        null,
+                        "¿Estás seguro de que deseas eliminar este usuario?",
+                        "Confirmar eliminación",
+                        JOptionPane.YES_NO_OPTION
+                    );
+                    
+                    if (confirmacion == JOptionPane.YES_OPTION) {
+                        DAOUsuario dao = new DAOUsuario();
+                        boolean eliminado = dao.eliminar(userId); 
+
+                        if (eliminado) {
+                            // Eliminar la fila de la tabla visualmente
+                            DefaultTableModel modelo = (DefaultTableModel) tablaUsuarios.getModel();
+                            modelo.removeRow(currentRow);
+                            JOptionPane.showMessageDialog(null, "Usuario eliminado correctamente.");
+                        } else {
+                            JOptionPane.showMessageDialog(null, "No se pudo eliminar el usuario.");
+                        }
+                    }
+                }
                 // Detener la edición
                 fireEditingStopped();
             });
@@ -207,6 +229,26 @@ public class PanelUsuarios extends javax.swing.JPanel {
             "Eliminar"
         };
         model.addRow(row);
+    }
+    
+    public void modificarFilaTabla(Usuario u){
+        DefaultTableModel model = (DefaultTableModel) tablaUsuarios.getModel();
+        
+        for(int i = 0; i < model.getRowCount(); i++){
+            int idTabla = Integer.parseInt(model.getValueAt(i, 0).toString());
+            
+            if(idTabla == u.getId()){
+                model.setValueAt(u.getDocumento(),i, 1);
+                model.setValueAt(u.getNombreCompleto(),i, 2);
+                model.setValueAt(u.getRol(),i, 3);
+                model.setValueAt(u.getCorreo(),i, 4);
+                model.setValueAt(u.getCelular(),i, 5);
+                if(u instanceof Cocinero){
+                    model.setValueAt(((Cocinero) u).getEspecialidad(),i, 7);
+                }
+                break;
+            }
+        }
     }
    
 }

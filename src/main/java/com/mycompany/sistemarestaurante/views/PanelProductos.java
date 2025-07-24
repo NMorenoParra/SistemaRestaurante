@@ -11,7 +11,6 @@ import javax.swing.table.*;
 import com.mycompany.sistemarestaurante.model.*;
 import com.mycompany.sistemarestaurante.dao.*;
 import java.util.List;
-import java.awt.*;
 import com.lowagie.text.Document;
 import com.lowagie.text.DocumentException;
 import com.lowagie.text.Paragraph;
@@ -209,7 +208,34 @@ public class PanelProductos extends javax.swing.JPanel {
             
             button.addActionListener(e -> {
                 // Obtener ID del usuario
-                int userId = (int) tablaProductos.getModel().getValueAt(currentRow, 0);
+                int id = (int) tablaProductos.getModel().getValueAt(currentRow, 0);
+                
+                if(button.getText().equals("Editar")){
+                    if(panelChanger instanceof DB){
+                        ((DB) panelChanger).mostrarPanelEditarProducto(id);
+                    }
+                }
+                else if(button.getText().equals("Eliminar")){
+                    int confirmacion = JOptionPane.showConfirmDialog(
+                        null,
+                        "¿Estás seguro de que deseas eliminar este producto?",
+                        "Confirmar eliminación",
+                        JOptionPane.YES_NO_OPTION
+                    );
+                    
+                    if (confirmacion == JOptionPane.YES_OPTION){
+                        DAOProducto dao = new DAOProducto();
+                        boolean answer = dao.eliminar(id);
+                        
+                        if (answer) {
+                            DefaultTableModel modelo = (DefaultTableModel) tablaProductos.getModel();
+                            modelo.removeRow(currentRow);
+                            JOptionPane.showMessageDialog(null, "Producto eliminado correctamente.");
+                        } else {
+                            JOptionPane.showMessageDialog(null, "No se pudo eliminar el producto.");
+                        }
+                    }
+                }
                 
                 // Detener la edición
                 fireEditingStopped();
@@ -244,6 +270,20 @@ public class PanelProductos extends javax.swing.JPanel {
         };
         
         model.addRow(row);
+    }
+    
+    public void modificarFilaTabla(Producto p){
+        DefaultTableModel model = (DefaultTableModel) tablaProductos.getModel();
+        
+        for(int i = 0; i < model.getRowCount(); i++){
+            int idTabla = Integer.parseInt(model.getValueAt(i, 0).toString());
+            
+            if(idTabla == p.getId()){
+                model.setValueAt(p.getNombre(), i, 1);
+                model.setValueAt(p.getStock(), i, 2);
+                model.setValueAt(p.getPrecioUnitario(), i, 3);
+            }
+        }
     }
     
     private void imprimirPDF() {

@@ -25,6 +25,13 @@ public class Producto {
         this.stock = stock;
         this.precioUnitario = precioUnitario;
     }
+
+    public Producto(int id, String nombre) {
+        this.id = id;
+        this.nombre = nombre;
+    }
+    
+    
     
     //Getters
     
@@ -77,10 +84,7 @@ public class Producto {
     //Método para ver datos
     @Override
     public String toString(){
-        String data = "Id: " + id + "\n"
-                    + "Nombre: " + nombre + "\n"
-                    + "Stock: " + stock + "\n"
-                    + "Precio Unitario: " + precioUnitario + "\n";
+        String data = nombre;
         
         return data;
     }

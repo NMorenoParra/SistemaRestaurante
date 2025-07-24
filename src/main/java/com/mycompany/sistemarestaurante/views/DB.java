@@ -8,6 +8,7 @@ import java.awt.CardLayout;
 import com.mycompany.sistemarestaurante.model.*;
 import com.mycompany.sistemarestaurante.dao.*;
 import java.awt.Component;
+import java.awt.Frame;
 //import java.awt.Image;
 import javax.swing.*;
 
@@ -29,6 +30,12 @@ public final class DB extends javax.swing.JFrame implements PanelChanger{
         this.addWindowListener(new java.awt.event.WindowAdapter() {
             @Override
             public void windowClosed(java.awt.event.WindowEvent e) {
+                for (Frame frame : Frame.getFrames()) {
+                    if (frame != null && frame.isVisible()) {
+                        frame.dispose(); // Cierra cualquier otra ventana visible
+                    }
+                }
+
                 Login login = new Login();
                 login.setVisible(true);
                 login.setLocationRelativeTo(null);
@@ -50,6 +57,10 @@ public final class DB extends javax.swing.JFrame implements PanelChanger{
         // Agrega los paneles
         PanelContabilidad panelContabilidad = new PanelContabilidad(this);
         panelContenido.add(panelContabilidad,"contabilidad");
+        frmContabilidad panelRegisterC = new frmContabilidad(this,panelContabilidad);
+        JScrollPane scrollC = new JScrollPane(panelRegisterC);
+        scrollC.setBorder(null);
+        panelContenido.add(scrollC,"registroContabilidad");
         
         
         panelContenido.add(new PanelFactura(), "factura");
@@ -64,12 +75,17 @@ public final class DB extends javax.swing.JFrame implements PanelChanger{
         scrollM.setBorder(null);
         panelContenido.add(scrollM, "registroMesa");
         
-        
-        panelContenido.add(new PanelPedidos(), "pedidos");
+        PanelPedidos panelPedidos = new PanelPedidos(this,user);
+        panelContenido.add(panelPedidos, "pedidos");
         
         panelContenido.add(new PanelPerfil(), "perfil");
         
-        panelContenido.add(new PanelPlatos(), "platos");
+        PanelPlatos panelPlatos = new PanelPlatos(this);
+        panelContenido.add(panelPlatos, "platos");
+        frmPlatos panelRegisterPl = new frmPlatos(this,panelPlatos);
+        JScrollPane scrollPl = new JScrollPane(panelRegisterPl);
+        scrollPl.setBorder(null);
+        panelContenido.add(scrollPl,"registroPlato");
         
         PanelProductos panelProductos = new PanelProductos(this);
         panelContenido.add(panelProductos, "productos");
@@ -339,30 +355,24 @@ public final class DB extends javax.swing.JFrame implements PanelChanger{
                 btnPlatos.setVisible(true);
                 btnPedidos.setVisible(true);
                 btnContabilidad.setVisible(true);
-                btnFactura.setVisible(true);
-                btnMiPerfil.setVisible(true);
             }
             case "cajero" -> {
                 btnInicio.setVisible(true);
                 btnMesas.setVisible(true);
                 btnPlatos.setVisible(true);
                 btnPedidos.setVisible(true);
-                btnFactura.setVisible(true);
-                btnMiPerfil.setVisible(true);
             }
             case "cocinero" -> {
                 btnInicio.setVisible(true);
                 btnMesas.setVisible(true);
                 btnPlatos.setVisible(true);
                 btnPedidos.setVisible(true);
-                btnMiPerfil.setVisible(true);
             }
             case "mesero" -> {
                 btnInicio.setVisible(true);
                 btnMesas.setVisible(true);
                 btnPlatos.setVisible(true);
                 btnPedidos.setVisible(true);
-                btnMiPerfil.setVisible(true);
             }
             default -> {
                 // En caso de rol desconocido, solo mostramos inicio y perfil
@@ -451,6 +461,120 @@ public final class DB extends javax.swing.JFrame implements PanelChanger{
             showCard("modificarUsuario");
         }
     }
-
+    
+    
+    public void mostrarPanelEditarMesa(int id){
+        PanelMesas panelMesas = null;
+        
+        for(Component comp: panelContenido.getComponents()){
+            if(comp instanceof PanelMesas){
+                panelMesas = (PanelMesas) comp;
+                break;
+            }
+        }
+        
+        if(panelMesas != null){
+            modMesas panelModM = new modMesas(this,panelMesas,id);
+            JScrollPane scroll = new JScrollPane(panelModM);
+            scroll.setBorder(null);
+            panelContenido.add(scroll,"modificarMesa");
+            showCard("modificarMesa");
+        }
+    }
+    
+    public void mostrarPanelEditarProducto(int id){
+        PanelProductos panelProductos = null;
+        
+        for(Component comp: panelContenido.getComponents()){
+            if(comp instanceof PanelProductos){
+                panelProductos = (PanelProductos) comp;
+                break;
+            }
+        }
+        
+        if(panelProductos != null){
+            modProductos panelModP = new modProductos(this,panelProductos,id);
+            JScrollPane scroll = new JScrollPane(panelModP);
+            scroll.setBorder(null);
+            panelContenido.add(scroll,"modificarProducto");
+            showCard("modificarProducto");
+        }
+    }
+    
+    public void mostrarPanelEditarMovimiento(int id){
+        PanelContabilidad panelContabilidad = null;
+        
+        for(Component comp : panelContenido.getComponents()){
+            if(comp instanceof PanelContabilidad){
+                panelContabilidad = (PanelContabilidad) comp;
+                break;
+            }
+        }
+        
+        if(panelContabilidad != null){
+            modContabilidad panelModMov = new modContabilidad(this,panelContabilidad,id);
+            JScrollPane scroll = new JScrollPane(panelModMov);
+            scroll.setBorder(null);
+            panelContenido.add(scroll,"modificarContabilidad");
+            showCard("modificarContabilidad");
+        }
+    }
+    
+    public void mostrarPanelEditarPlato(int id){
+        PanelPlatos panelPlatos = null;
+        
+        for(Component comp: panelContenido.getComponents()){
+            if(comp instanceof PanelPlatos){
+                panelPlatos = (PanelPlatos) comp;
+                break;
+            }
+        }
+        
+        if(panelPlatos != null){
+            modPlatos panelModPl = new modPlatos(this,panelPlatos,id);
+            JScrollPane scroll = new JScrollPane(panelModPl);
+            scroll.setBorder(null);
+            panelContenido.add(scroll,"modificarPlatos");
+            showCard("modificarPlatos");
+        }
+    }
+    
+    public void mostrarPanelEditarPedido(int id){
+        PanelPedidos panelPedidos = null;
+        
+        for(Component comp: panelContenido.getComponents()){
+            if(comp instanceof PanelPedidos){
+                panelPedidos = (PanelPedidos) comp;
+                break;
+            }
+        }
+        
+        if(panelPedidos != null){
+            modPedidos panelModPe = new modPedidos(this,panelPedidos,id);
+            JScrollPane scroll = new JScrollPane(panelModPe);
+            scroll.setBorder(null);
+            panelContenido.add(scroll,"modificarPedidos");
+            showCard("modificarPedidos");
+        }
+    }
+    
+    public void mostrarPanelRegistroPedido(Usuario user){
+        PanelPedidos panelPedidos = null;
+        
+        for(Component comp: panelContenido.getComponents()){
+            if(comp instanceof PanelPedidos){
+                panelPedidos = (PanelPedidos) comp;
+                break;
+            }
+        }
+        
+        if(panelPedidos != null){
+            frmPedidos panelRegisterPe = new frmPedidos(this,panelPedidos,user);
+            JScrollPane scroll = new JScrollPane(panelRegisterPe);
+            scroll.setBorder(null);
+            panelContenido.add(scroll,"registrarPedido");
+            showCard("registrarPedido");
+        }
+    }
 }
 

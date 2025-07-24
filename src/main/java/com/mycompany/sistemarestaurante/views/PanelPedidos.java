@@ -1,17 +1,39 @@
 package com.mycompany.sistemarestaurante.views;
 
+import com.mycompany.sistemarestaurante.model.*;
+import com.mycompany.sistemarestaurante.dao.*;
+import java.awt.Color;
+import java.awt.Component;
+import java.awt.Font;
+import javax.swing.*;
+import java.util.*;
+import javax.swing.table.*;
+
 import javax.swing.*;
 
 public class PanelPedidos extends javax.swing.JPanel {
 
-    /**
-     * Creates new form PanelPedidos
-     */
-    public PanelPedidos() {
-        initComponents();
-    }
-    
+    private final PanelChanger panelChanger;
     private JLabel tituloLabel;
+    private JTable tablaPedidos;
+    private JScrollPane scrollPane;
+    private JButton btnRegistrar;
+    private Usuario user;
+    
+    public PanelPedidos(PanelChanger panelChanger, Usuario user) {
+        this.panelChanger = panelChanger;
+        this.user = user;
+        initComponents();
+        
+        cargarPedidosEnTabla();
+        
+        btnRegistrar.addActionListener(e -> {
+            if(panelChanger instanceof DB){
+                ((DB) panelChanger).mostrarPanelRegistroPedido(user);
+            }
+        });
+    }
+
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -25,6 +47,34 @@ public class PanelPedidos extends javax.swing.JPanel {
         tituloLabel = new JLabel("Pedidos", SwingConstants.CENTER);
         tituloLabel.setFont(new java.awt.Font("Segoe UI", 1, 24)); // Tamaño y estilo de fuente
         tituloLabel.setForeground(new java.awt.Color(50, 50, 50)); // Color del texto
+        
+        btnRegistrar = new JButton("Registrar");
+        btnRegistrar.setFont(new Font("Segoe UI", Font.BOLD, 14));
+        btnRegistrar.setBackground(new Color(139, 17, 17));
+        btnRegistrar.setFocusPainted(false);
+        btnRegistrar.setForeground(new Color(255,255,255));
+        btnRegistrar.setBorder(BorderFactory.createLineBorder(Color.DARK_GRAY));
+        
+        tablaPedidos = new JTable() {
+            @Override
+            public boolean isCellEditable(int row, int column) {
+                return column == 7 || column == 8;
+            }
+        };
+
+        tablaPedidos.setFillsViewportHeight(true);
+        tablaPedidos.setRowHeight(35);
+        tablaPedidos.setFont(new Font("Segoe UI", Font.PLAIN, 14));
+        tablaPedidos.getTableHeader().setFont(new Font("Segoe UI", Font.BOLD, 14));
+        tablaPedidos.setSelectionBackground(new Color(255, 255, 215));
+        tablaPedidos.setGridColor(new Color(50, 50, 50));
+        tablaPedidos.setBackground(Color.WHITE);
+
+        scrollPane = new JScrollPane(tablaPedidos);
+        scrollPane.setBorder(BorderFactory.createEmptyBorder(10, 20, 20, 20));
+        scrollPane.setOpaque(false);
+        scrollPane.getViewport().setOpaque(false);
+
         setBackground(new java.awt.Color(255, 255, 215));
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
@@ -32,17 +82,226 @@ public class PanelPedidos extends javax.swing.JPanel {
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addComponent(tituloLabel, javax.swing.GroupLayout.DEFAULT_SIZE, 400, Short.MAX_VALUE)
+                .addGroup(layout.createSequentialGroup()
+                    .addGap(20)
+                    .addComponent(btnRegistrar, javax.swing.GroupLayout.PREFERRED_SIZE, 150, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                    .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addComponent(scrollPane, javax.swing.GroupLayout.DEFAULT_SIZE, 600, Short.MAX_VALUE)
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
-                .addGap(20)
-                .addComponent(tituloLabel, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(240, Short.MAX_VALUE)) // 300 - 40 - 20
+                    .addGap(20)
+                    .addComponent(tituloLabel, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addGap(10)
+                    .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                        .addComponent(btnRegistrar, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGap(10)
+                    .addComponent(scrollPane, javax.swing.GroupLayout.DEFAULT_SIZE, 300, Short.MAX_VALUE)
+                    .addContainerGap())
         );
     }// </editor-fold>//GEN-END:initComponents
+    
+    private void cargarPedidosEnTabla(){
+        DAOPedido dao = new DAOPedido();
+        List<Pedido> lista = dao.consultar();
+        
+        String[] cols = {
+            "Id",
+            "# Mesa",
+            "Atendido por",
+            "Fecha y Hora",
+            "Estado",
+            "Plato / Cantidad",
+            "Valor Total",
+            "Editar",
+            "Editar Estado"
+        };
+        
+        DefaultTableModel model = new DefaultTableModel(cols, 0);
+        tablaPedidos.setModel(model);
+        
+        for(Pedido pe : lista){
+            StringBuilder platos = new StringBuilder();
+            List<DetallePedido> detalles = pe.getDetalles();
+            
+            for (int i = 0; i < detalles.size(); i++) {
+                DetallePedido det = detalles.get(i);
+                platos.append(det.getPlato().getNombre())
+                      .append(" / ")
+                      .append(det.getCantidad());
+                if (i < detalles.size() - 1) {
+                    platos.append(",\n"); // Solo agrega coma y salto de línea entre elementos
+                }
+            }
+            
+            
+            Object[] row = {
+                pe.getId(),
+                pe.getMesa().getId(),
+                pe.getUsuario().getNombreCompleto(),
+                pe.getFechaHora(),
+                pe.getEstado(),
+                platos.toString(),
+                pe.getValorTotal(),
+                "Editar",
+                "Editar Estado"
+            };
+            
+            model.addRow(row);
+        }
+        tablaPedidos.setModel(model);
+        setupButtonColumns();
+        
+        tablaPedidos.getColumnModel().getColumn(5).setCellRenderer(new DefaultTableCellRenderer() {
+            @Override
+            public Component getTableCellRendererComponent(JTable table, Object value,
+                    boolean isSelected, boolean hasFocus, int row, int column) {
 
+                JTextArea area = new JTextArea();
+                area.setText(value != null ? value.toString() : "");
+                area.setLineWrap(true);
+                area.setWrapStyleWord(true);
+                area.setFont(new Font("Segoe UI", Font.PLAIN, 14));
+                area.setOpaque(true);
+                area.setBackground(isSelected ? table.getSelectionBackground() : table.getBackground());
 
+                int altura = area.getPreferredSize().height;
+                if (table.getRowHeight(row) < altura) {
+                    table.setRowHeight(row, altura);
+                }
+
+                return area;
+            }
+        });
+    }
+    
+    private void setupButtonColumns() {
+        // Configurar columna "Editar"
+        TableColumn editColumn = tablaPedidos.getColumnModel().getColumn(7);
+        editColumn.setCellRenderer(new PanelPedidos.ButtonRenderer());
+        editColumn.setCellEditor(new PanelPedidos.ButtonEditor("Editar"));
+        
+        TableColumn editStatusColumn = tablaPedidos.getColumnModel().getColumn(8);
+        editStatusColumn.setCellRenderer(new PanelPedidos.ButtonRenderer());
+        editStatusColumn.setCellEditor(new PanelPedidos.ButtonEditor("Editar Estado"));
+    }
+    
+    private static class ButtonRenderer extends JButton implements TableCellRenderer {
+        public ButtonRenderer() {
+            setOpaque(true);
+            setBackground(new Color(240, 230, 140)); // Color de fondo
+            setFocusPainted(false);
+            setBorder(BorderFactory.createLineBorder(Color.DARK_GRAY));
+        }
+        
+        @Override
+        public Component getTableCellRendererComponent(
+            JTable table, Object value, boolean isSelected, 
+            boolean hasFocus, int row, int column) {
+            
+            setText((value == null) ? "" : value.toString());
+            return this;
+        }
+    }
+    
+    private class ButtonEditor extends AbstractCellEditor implements TableCellEditor {
+        private final JButton button;
+        private final String buttonType;
+        private int currentRow;
+        
+        public ButtonEditor(String buttonType) {
+            this.buttonType = buttonType;
+            button = new JButton(buttonType);
+            button.setBackground(new Color(240, 230, 140));
+            button.setFocusPainted(false);
+            button.setBorder(BorderFactory.createLineBorder(Color.DARK_GRAY));
+            
+            button.addActionListener(e -> {
+                // Obtener ID del usuario
+                int id = (int) tablaPedidos.getModel().getValueAt(currentRow, 0);
+                
+                if(button.getText().equals("Editar")){
+                    if(panelChanger instanceof DB){
+                        ((DB) panelChanger).mostrarPanelEditarPedido(id);
+                    }
+                }
+                else if(button.getText().equals("Editar Estado")){
+                    DAOPedido dao = new DAOPedido();
+                    String estadoActual = (String) tablaPedidos.getModel().getValueAt(currentRow, 4);
+                    boolean answer = dao.modificarEstado(id);
+                    
+                    if(answer){
+                        tablaPedidos.setValueAt(estadoActual.equals("Pendiente") ? "Entregado" : "Pendiente", currentRow, 4);
+                        javax.swing.JOptionPane.showMessageDialog(tablaPedidos, "¡Estado de pedido modificado con éxito!", "Éxito", javax.swing.JOptionPane.INFORMATION_MESSAGE);
+                    }
+                    else{
+                        javax.swing.JOptionPane.showMessageDialog(tablaPedidos, "¡Error al modificar estado de pedido!", "Éxito", javax.swing.JOptionPane.INFORMATION_MESSAGE);
+                    }
+                }
+                // Detener la edición
+                fireEditingStopped();
+            });
+        }
+        
+        @Override
+        public Component getTableCellEditorComponent(
+            JTable table, Object value, 
+            boolean isSelected, int row, int column) {
+            
+            currentRow = row;
+            button.setText(value.toString());
+            return button;
+        }
+        
+        @Override
+        public Object getCellEditorValue() {
+            return button.getText(); // Devuelve el texto del botón
+        }
+    }
+    
+    public void agregarPedidoATabla(Pedido pe){
+        DefaultTableModel model = (DefaultTableModel) tablaPedidos.getModel();
+        StringBuilder platos = new StringBuilder();
+        List<DetallePedido> detalles = pe.getDetalles();
+
+        for (int i = 0; i < detalles.size(); i++) {
+            DetallePedido det = detalles.get(i);
+            platos.append(det.getPlato().getNombre())
+                  .append(" / ")
+                  .append(det.getCantidad());
+            if (i < detalles.size() - 1) {
+                platos.append(",\n"); // Solo agrega coma y salto de línea entre elementos
+            }
+        }
+
+        Object[] row = {
+            pe.getId(),
+            pe.getMesa().getId(),
+            pe.getUsuario().getNombreCompleto(),
+            pe.getFechaHora(),
+            pe.getEstado(),
+            platos.toString(),
+            pe.getValorTotal(),
+            "Editar",
+            "Editar Estado"
+        };
+
+        model.addRow(row);
+    }
+    
+    public void modificarFilaTabla(Pedido pe){
+        DefaultTableModel model = (DefaultTableModel) tablaPedidos.getModel();
+        for(int i = 0; i < model.getRowCount(); i++){
+            int idTabla = Integer.parseInt(model.getValueAt(i, 0).toString());
+            
+            if(idTabla == pe.getId()){
+                model.setValueAt(pe.getMesa().getId(), i, 1);
+                break;
+            }
+        }
+    }
     // Variables declaration - do not modify//GEN-BEGIN:variables
     // End of variables declaration//GEN-END:variables
 }

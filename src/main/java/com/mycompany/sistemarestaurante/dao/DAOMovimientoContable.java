@@ -130,7 +130,7 @@ public class DAOMovimientoContable {
             }
         }
         catch(SQLException e){
-            System.out.println("Error al modificar movimiento");
+            System.out.println("Error al modificar movimiento: " +e.getMessage());
             return false;
         }
     }
@@ -156,6 +156,33 @@ public class DAOMovimientoContable {
         catch(SQLException e){
             System.out.println("Error al eliminar el movimiento");
             return false;
+        }
+    }
+    
+    public int contarMovimientos(){
+                String query = "SELECT COUNT(*) AS TotalRegistros FROM MovimientoContable";
+        
+        try{
+            if(con != null){
+                PreparedStatement ps = con.prepareStatement(query);
+                ResultSet answer = ps.executeQuery();
+                
+                if(answer.next()){
+                    int totalMovimientos = answer.getInt("TotalRegistros");
+                    return totalMovimientos;
+                }
+                else{
+                    return 0;
+                }
+            }
+            else{
+                System.out.println("Error al conectarse con la base de datos");
+                return 0;
+            }   
+        }
+        catch(SQLException e){
+            System.out.println("Error al contar los productos: " + e.getMessage());
+            return 0;
         }
     }
 }

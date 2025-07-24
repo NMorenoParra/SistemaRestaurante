@@ -45,6 +45,16 @@ public class Mesa {
             this.estado = estadoEnMinuscula;
         }
     }
+
+    public void setId(int id) {
+        this.id = id;
+    }
+
+    public void setCapacidad(int capacidad) {
+        this.capacidad = capacidad;
+    }
+    
+    
     
     //Método esDisponible
     public boolean esDisponible() {
@@ -54,10 +64,7 @@ public class Mesa {
     // Método mostrarInfo
     @Override
     public  String toString() {
-        String info = "Id: " + id + "\n"
-                + "No. Mesa: " + id + "\n"
-                + "Capacidad: " + capacidad + "\n"
-                + "Estado: " + estado + "\n";
+        String info = String.valueOf(id);
         
         return info;
     }

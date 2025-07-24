@@ -28,6 +28,8 @@ public class Usuario {
         this.fechaRegistro = LocalDate.now();
     }
     
+    
+    
     public Usuario(int id, int documento, String nombreCompleto, String rol, String correo, String clave, String celular, LocalDate fechaRegistro) {
         this.id = id;
         this.documento = documento;

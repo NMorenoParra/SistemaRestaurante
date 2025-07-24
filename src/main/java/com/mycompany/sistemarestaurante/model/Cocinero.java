@@ -19,6 +19,13 @@ public class Cocinero extends Usuario{
         super(documento, nombreCompleto, rol, correo, clave, celular);
         this.especialidad = especialidad;
     }
+
+    public Cocinero(String especialidad, int id, int documento, String nombreCompleto, String rol, String correo, String celular) {
+        super(id, documento, nombreCompleto, rol, correo, celular);
+        this.especialidad = especialidad;
+    }
+    
+    
     
     public Cocinero(String especialidad,int id, int documento, String nombreCompleto, String rol, String correo, String clave, String celular) {
         super(id,documento, nombreCompleto, rol, correo, clave, celular);

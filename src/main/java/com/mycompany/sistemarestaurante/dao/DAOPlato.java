@@ -19,7 +19,7 @@ public class DAOPlato {
         try{
             if(con != null){
                 
-                PreparedStatement ps = con.prepareStatement(query1);
+                PreparedStatement ps = con.prepareStatement(query1,Statement.RETURN_GENERATED_KEYS);
                 ps.setString(1,p.getNombre());
                 ps.setString(2,p.getDescripcion());
                 ps.setDouble(3,p.getPrecio());
@@ -36,8 +36,8 @@ public class DAOPlato {
                 
                 for(IngredientePlato i : p.getIngredientes()){
                     PreparedStatement ps2 = con.prepareStatement(query2);
-                    ps2.setInt(1,idPlato);
-                    ps2.setInt(2, i.getPlato().getId());
+                    ps2.setInt(1,i.getProducto().getId());
+                    ps2.setInt(2, idPlato);
                     ps2.setDouble(3, i.getCantidad());
                     
                     ps2.executeUpdate();
@@ -82,21 +82,24 @@ public class DAOPlato {
                         platoActual.setPrecio(precio);
                         lista.add(platoActual);
                         
-                        String nombreProducto = rs.getString("Producto");
-                        double cantidad = rs.getDouble("Cantidad");
-                        double precioUnitario = rs.getDouble("PrecioUnitario");
-                        
-                        Producto producto = new Producto();
-                        producto.setNombre(nombreProducto);
-                        producto.setPrecioUnitario(precioUnitario);
-
-                        IngredientePlato ingrediente = new IngredientePlato();
-                        ingrediente.setProducto(producto);
-                        ingrediente.setCantidad(cantidad);
-                        ingrediente.setPlato(platoActual);
-
-                        platoActual.getIngredientes().add(ingrediente);
                     }
+                    
+                    String nombreProducto = rs.getString("Producto");
+                    double cantidad = rs.getDouble("Cantidad");
+                    double precioUnitario = rs.getDouble("PrecioUnitario");
+
+                    Producto producto = new Producto();
+                    producto.setNombre(nombreProducto);
+                    producto.setPrecioUnitario(precioUnitario);
+
+                    IngredientePlato ingrediente = new IngredientePlato();
+                    ingrediente.setProducto(producto);
+                    ingrediente.setCantidad(cantidad);
+                    ingrediente.setPlato(platoActual);
+
+                    platoActual.getIngredientes().add(ingrediente);
+                    
+                    idAnterior = idP;
                 }
                 
                 return lista;
